@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #06070f;
+}
+
+section {
+  scroll-margin-top: 84px;
+}
+
+::selection {
+  background: #7c5cff;
+  color: #06070f;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #06070f;
+}
+::-webkit-scrollbar-thumb {
+  background: #23294d;
+  border-radius: 6px;
+}
+
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.025) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* ---------- Cursor reveal effect ---------- */
+
+/* The "hidden" layer: a vivid nebula, always there, waiting under the void. */
+.nebula-layer {
+  background:
+    radial-gradient(600px circle at 20% 25%, rgba(124, 92, 255, 0.55), transparent 60%),
+    radial-gradient(520px circle at 78% 65%, rgba(63, 224, 208, 0.45), transparent 60%),
+    radial-gradient(700px circle at 50% 105%, rgba(255, 122, 69, 0.32), transparent 60%),
+    linear-gradient(180deg, #1a1033 0%, #0a0518 55%, #06070f 100%);
+  background-color: #0a0518;
+}
+
+/* The void overlay: opaque dark, except for a soft circular hole around the
+   cursor (tracked via --mx/--my) where it fades to transparent, letting the
+   nebula layer underneath show through like light through a porthole. */
+.void-mask {
+  --mx: 50vw;
+  --my: 50vh;
+  background: #06070f;
+  -webkit-mask-image: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    transparent 0%,
+    rgba(0, 0, 0, 0.4) 45%,
+    black 78%
+  );
+  mask-image: radial-gradient(260px circle at var(--mx) var(--my), transparent 0%, rgba(0, 0, 0, 0.4) 45%, black 78%);
+}
+
+/* No pointer to track (touch device with no move yet, or motion-reduced) —
+   keep the void fully opaque so nothing looks broken. */
+@media (prefers-reduced-motion: reduce) {
+  .void-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.glass {
+  background: rgba(19, 24, 52, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.card-glow {
+  position: relative;
+  isolation: isolate;
+}
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgba(124, 92, 255, 0.5), rgba(63, 224, 208, 0.15) 40%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.digit-box {
+  background: linear-gradient(180deg, #181f42, #10142f);
+  border: 1px solid rgba(124, 92, 255, 0.35);
+  box-shadow: inset 0 0 20px rgba(124, 92, 255, 0.08), 0 0 24px rgba(124, 92, 255, 0.06);
+}
+
+.orbit-line {
+  background: linear-gradient(90deg, transparent, rgba(124, 92, 255, 0.5), rgba(63, 224, 208, 0.5), transparent);
+  height: 1px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #f4f2ed 20%, #b9aeff 55%, #3fe0d0 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mono-tag {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.06em;
+}
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 1px;
+  background: #3fe0d0;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty,
+  .animate-pulseRing {
+    animation: none !important;
+  }
+  .reveal {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #3fe0d0;
+  outline-offset: 3px;
+}
